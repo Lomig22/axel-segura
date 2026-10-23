@@ -1,0 +1,47 @@
+---
+import { PRESTATIONS_WITH_PAGE, prestationHref } from '../data/prestations';
+import { EMAIL, PHONE, PHONE_HREF } from '../data/site';
+---
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="footer-logo">AXEL SEGURA</span>
+                <p>Entreprise Générale du Bâtiment<br>Rénovation à Allauch (13190)</p>
+                <p class="footer-contact">
+                    <a href={PHONE_HREF}>{PHONE}</a><br>
+                    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                </p>
+            </div>
+            <div class="footer-columns">
+                <div class="footer-col">
+                    <p class="footer-col-title">Prestations</p>
+                    {PRESTATIONS_WITH_PAGE.map((p) => (
+                        <a href={prestationHref(p)}>{p.name} à Allauch</a>
+                    ))}
+                </div>
+                <div class="footer-col">
+                    <p class="footer-col-title">L'entreprise</p>
+                    <a href="/prestations">Toutes nos prestations</a>
+                    <a href="/realisations">Réalisations & avis</a>
+                    <a href="/notre-histoire">Notre histoire</a>
+                    <a href="/recrutement">Recrutement</a>
+                    <a href="/contact">Contact & devis</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Axel SEGURA - Tous droits réservés</p>
+            <a href="https://www.payment-flow.fr" target="_blank" rel="noopener" class="footer-credit">
+                <span>Réalisé par</span>
+                <img src="/Design sans titre (54).png" alt="Payment Flow" width="24" height="24" loading="lazy">
+                <span>Payment Flow</span>
+            </a>
+            <div class="footer-legal">
+                <a href="/mentions-legales">Mentions légales</a>
+                <a href="/cgv">CGV</a>
+                <a href="/politique-confidentialite">Politique de confidentialité</a>
+            </div>
+        </div>
+    </div>
+</footer>

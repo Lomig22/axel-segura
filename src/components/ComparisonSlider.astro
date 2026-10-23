@@ -1,0 +1,44 @@
+---
+import { COMPARISONS } from '../data/photos';
+
+interface Props {
+  id: string;
+}
+
+const comparison = COMPARISONS.find((c) => c.id === Astro.props.id)!;
+const placeholderIcon = '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>';
+---
+<div class="comparison-slider-container">
+    <div class="comparison-slider">
+        <div class="comparison-image comparison-before">
+            <img src={comparison.before.src} width={comparison.before.width} height={comparison.before.height} loading="lazy" alt={comparison.before.alt} onerror="this.style.display='none'; this.parentElement.classList.add('placeholder-active');">
+            <div class="comparison-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" set:html={placeholderIcon} />
+                <span>Image Avant</span>
+            </div>
+            <span class="comparison-label">AVANT</span>
+        </div>
+        <div class="comparison-image comparison-after">
+            <img src={comparison.after.src} width={comparison.after.width} height={comparison.after.height} loading="lazy" alt={comparison.after.alt} onerror="this.style.display='none'; this.parentElement.classList.add('placeholder-active');">
+            <div class="comparison-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" set:html={placeholderIcon} />
+                <span>Image Après</span>
+            </div>
+            <span class="comparison-label">APRÈS</span>
+        </div>
+        <div class="comparison-handle">
+            <div class="comparison-handle-line"></div>
+            <div class="comparison-handle-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8l4 4-4 4"/>
+                    <path d="M6 8l-4 4 4 4"/>
+                </svg>
+            </div>
+            <div class="comparison-handle-line"></div>
+        </div>
+    </div>
+    <div class="comparison-caption">
+        <h3>{comparison.title}</h3>
+        <p>{comparison.text}</p>
+    </div>
+</div>

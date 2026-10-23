@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ComparisonSlider from '../components/ComparisonSlider.astro';
+import ComparisonInstruction from '../components/ComparisonInstruction.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { GALLERY } from '../data/photos';
+---
+<Base
+    title="Réalisations et avis clients à Allauch | Axel SEGURA"
+    description="Photos avant/après de nos chantiers de rénovation, maçonnerie et ravalement de façade à Allauch, Plan-de-Cuques et Marseille, et avis de nos clients (5/5 sur Google)."
+    path="/realisations"
+    ogImage="/Apres1.webp"
+>
+    <PageHero
+        tag="Notre portfolio"
+        title="Nos réalisations à Allauch et alentours"
+        subtitle="Rénovations, murs, façades, aménagements : découvrez nos chantiers en images et ce qu'en disent nos clients."
+        image="/IMG_7524.webp"
+        crumbs={[{ label: 'Réalisations', href: '/realisations' }]}
+    />
+
+    <section class="realisations" id="avant-apres">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-tag">Avant / Après</span>
+                <h2 class="section-title">LA TRANSFORMATION EN UN COUP D'ŒIL</h2>
+                <p class="section-subtitle">Chaque projet est unique, chaque détail compte.</p>
+            </div>
+            <div class="comparison-gallery fade-up">
+                <ComparisonSlider id="villa" />
+                <ComparisonSlider id="escalier" />
+                <ComparisonInstruction />
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="galerie">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-tag">Galerie</span>
+                <h2 class="section-title">NOS CHANTIERS EN IMAGES</h2>
+                <p class="section-subtitle">Maçonnerie, soutènements, façades et aménagements intérieurs réalisés par Axel SEGURA.</p>
+            </div>
+            <PhotoGrid photos={GALLERY} />
+        </div>
+    </section>
+
+    <Testimonials visible={6} />
+
+    <CtaBand title="Envie d'un résultat comme celui-ci ?" />
+</Base>

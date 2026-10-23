@@ -1,0 +1,20 @@
+---
+import { PHOTOS, type PhotoKey } from '../data/photos';
+
+interface Props {
+  photos: PhotoKey[];
+}
+
+const { photos } = Astro.props;
+---
+<div class="photo-grid">
+    {photos.map((key) => {
+        const photo = PHOTOS[key];
+        return (
+            <figure class="photo-grid-item fade-up">
+                <img src={photo.src} width={photo.width} height={photo.height} loading="lazy" alt={photo.alt}>
+                <figcaption>{photo.caption}</figcaption>
+            </figure>
+        );
+    })}
+</div>

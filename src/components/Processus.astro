@@ -1,0 +1,27 @@
+---
+const steps = [
+  { title: 'Échange & étude du besoin', text: 'Nous analysons ensemble votre projet, vos envies et vos contraintes pour définir la meilleure solution.' },
+  { title: 'Devis détaillé et planification', text: 'Vous recevez un devis clair et complet avec un planning précis des travaux à réaliser.' },
+  { title: 'Réalisation & suivi de chantier', text: "Exécution des travaux avec un suivi régulier et une communication transparente jusqu'à la livraison." },
+];
+---
+<section class="processus" id="processus">
+    <div class="container">
+        <div class="section-header fade-up">
+            <span class="section-tag">Notre méthode</span>
+            <h2 class="section-title">UN PROJET EN 3 ÉTAPES SIMPLES</h2>
+        </div>
+        <div class="processus-timeline">
+            <div class="timeline-line"></div>
+            {steps.map((s, i) => (
+                <div class:list={['processus-step', 'fade-up', i > 0 && `delay-${i}`]}>
+                    <div class="step-number">{i + 1}</div>
+                    <div class="step-content">
+                        <h3>{s.title}</h3>
+                        <p>{s.text}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

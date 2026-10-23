@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+    title="Page introuvable | Axel SEGURA"
+    description="Cette page n'existe pas ou a été déplacée."
+    path="/404"
+>
+    <meta slot="head" name="robots" content="noindex">
+    <section class="legal-page not-found">
+        <div class="container">
+            <h1>Page introuvable</h1>
+            <div class="legal-content">
+                <p>La page que vous cherchez n'existe pas ou a été déplacée. Voici quelques liens utiles :</p>
+                <ul>
+                    <li><a href="/">Accueil</a></li>
+                    <li><a href="/prestations">Nos prestations</a></li>
+                    <li><a href="/realisations">Nos réalisations</a></li>
+                    <li><a href="/contact">Contact et devis gratuit</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</Base>

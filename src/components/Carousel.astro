@@ -1,0 +1,30 @@
+---
+import { GALLERY, PHOTOS } from '../data/photos';
+---
+<div class="gallery-carousel fade-up">
+    <div class="carousel-container">
+        <button class="carousel-btn carousel-prev" aria-label="Précédent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+        </button>
+        <div class="carousel-track-container">
+            <div class="carousel-track">
+                {GALLERY.map((key) => {
+                    const photo = PHOTOS[key];
+                    return (
+                        <div class="carousel-slide">
+                            <img src={photo.src} width={photo.width} height={photo.height} loading="lazy" alt={photo.alt}>
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
+        <button class="carousel-btn carousel-next" aria-label="Suivant">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6"/>
+            </svg>
+        </button>
+    </div>
+    <div class="carousel-dots"></div>
+</div>

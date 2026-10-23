@@ -1,0 +1,171 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import ComparisonSlider from '../../components/ComparisonSlider.astro';
+import ComparisonInstruction from '../../components/ComparisonInstruction.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import Processus from '../../components/Processus.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PhoneIcon from '../../components/PhoneIcon.astro';
+import { PRESTATIONS_WITH_PAGE, type Prestation } from '../../data/prestations';
+import { PHOTOS } from '../../data/photos';
+import { avisByIds } from '../../data/avis';
+import { AREA_SERVED, BUSINESS_ID, PHONE, PHONE_HREF, SITE_URL } from '../../data/site';
+
+export function getStaticPaths() {
+  return PRESTATIONS_WITH_PAGE.map((prestation) => ({
+    params: { slug: prestation.slug },
+    props: { prestation },
+  }));
+}
+
+interface Props {
+  prestation: Prestation;
+}
+
+const { prestation } = Astro.props;
+const page = prestation.page!;
+const path = `/prestations/${prestation.slug}`;
+const cover = PHOTOS[prestation.cover];
+const others = PRESTATIONS_WITH_PAGE.filter((p) => p.slug !== prestation.slug);
+const nameLower = prestation.name.toLowerCase();
+const ctaTitle = `Votre projet ${/^[aeéiou]/.test(nameLower) ? "d'" : 'de '}${nameLower} à Allauch`;
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: page.h1,
+  serviceType: prestation.name,
+  description: page.metaDescription,
+  url: `${SITE_URL}${path}`,
+  image: `${SITE_URL}${cover.src}`,
+  provider: { '@id': BUSINESS_ID },
+  areaServed: AREA_SERVED,
+};
+---
+<Base
+    title={page.metaTitle}
+    description={page.metaDescription}
+    path={path}
+    ogImage={cover.src}
+    schemas={[serviceSchema]}
+>
+    <PageHero
+        tag="Allauch (13190) et alentours"
+        title={page.h1}
+        subtitle={page.heroSubtitle}
+        image={cover.src}
+        crumbs={[
+            { label: 'Prestations', href: '/prestations' },
+            { label: prestation.name, href: path },
+        ]}
+    >
+        <div class="page-hero-buttons">
+            <button class="btn btn-primary open-devis-modal">Demander un devis gratuit</button>
+            <a href={PHONE_HREF} class="btn btn-outline-light"><PhoneIcon margin={0} /> {PHONE}</a>
+        </div>
+    </PageHero>
+
+    <section class="service-intro">
+        <div class="container">
+            <div class="service-intro-wrapper">
+                <div class="service-intro-text fade-up">
+                    {page.intro.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+                <aside class="service-aside fade-up delay-1">
+                    <p class="service-aside-title">Pourquoi nous confier ce projet ?</p>
+                    <ul>
+                        <li>Artisan formé aux Compagnons du Devoir</li>
+                        <li>Plus de 15 ans d'expérience, depuis 2010</li>
+                        <li>+27 avis 5 étoiles sur Google</li>
+                        <li>Devis gratuit et détaillé</li>
+                        <li>Garantie décennale</li>
+                    </ul>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-works">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-tag">{prestation.name}</span>
+                <h2 class="section-title">{page.worksTitle.toUpperCase()}</h2>
+            </div>
+            <div class="service-works-grid">
+                {page.works.map((work, i) => (
+                    <div class:list={['service-work', 'fade-up', i % 3 > 0 && `delay-${i % 3}`]}>
+                        <span class="service-work-number">{String(i + 1).padStart(2, '0')}</span>
+                        <h3>{work.title}</h3>
+                        <p>{work.text}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    {page.extra && (
+        <section class="service-extra">
+            <div class="container">
+                <div class="service-extra-content fade-up">
+                    <h2>{page.extra.title}</h2>
+                    {page.extra.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+            </div>
+        </section>
+    )}
+
+    <section class="service-photos">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-tag">Nos chantiers</span>
+                <h2 class="section-title">EXEMPLES DE RÉALISATIONS</h2>
+            </div>
+            {page.showVillaComparison && (
+                <div class="comparison-gallery comparison-single fade-up">
+                    <ComparisonSlider id="villa" />
+                    <ComparisonInstruction />
+                </div>
+            )}
+            <PhotoGrid photos={page.photos} />
+            <div class="section-link fade-up">
+                <a href="/realisations" class="btn btn-secondary">Voir toutes nos réalisations</a>
+            </div>
+        </div>
+    </section>
+
+    <Testimonials
+        avis={avisByIds(page.avis)}
+        title="ILS NOUS ONT FAIT CONFIANCE"
+        moreLink
+        googleCta={false}
+    />
+
+    <Processus />
+
+    <Faq items={page.faq} title={`VOS QUESTIONS : ${prestation.name.toUpperCase()}`} />
+
+    <section class="related-services">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-tag">Nos autres expertises</span>
+                <h2 class="section-title">D'AUTRES TRAVAUX À PRÉVOIR ?</h2>
+            </div>
+            <div class="related-grid">
+                {others.map((p) => (
+                    <a href={`/prestations/${p.slug}`} class="related-card fade-up">
+                        <div class="prestation-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" set:html={p.icon} />
+                        </div>
+                        <span class="related-card-title">{p.name}</span>
+                        <span class="prestation-more">En savoir plus <span aria-hidden="true">→</span></span>
+                    </a>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <CtaBand title={ctaTitle} />
+</Base>

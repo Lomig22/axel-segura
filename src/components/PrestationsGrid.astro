@@ -1,0 +1,31 @@
+---
+import { PRESTATIONS, prestationHref } from '../data/prestations';
+
+interface Props {
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
+---
+<section class="prestations" id="prestations">
+    <div class="container">
+        <div class="section-header fade-up">
+            <span class="section-tag">Ce que nous faisons</span>
+            <Heading class="section-title">NOS EXPERTISES</Heading>
+            <p class="section-subtitle">Des solutions complètes pour tous vos projets de rénovation à Allauch, Plan-de-Cuques, Aubagne et Marseille</p>
+        </div>
+        <div class="prestations-grid">
+            {PRESTATIONS.map((p, i) => (
+                <a href={prestationHref(p)} class:list={['prestation-card', 'prestation-card-link', 'fade-up', { 'delay-1': i % 3 === 1, 'delay-2': i % 3 === 2 }]}>
+                    <div class="prestation-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" set:html={p.icon} />
+                    </div>
+                    <h3>{p.name}</h3>
+                    <p>{p.short}</p>
+                    <span class="prestation-more">En savoir plus <span aria-hidden="true">→</span></span>
+                </a>
+            ))}
+        </div>
+    </div>
+</section>

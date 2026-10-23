@@ -1,0 +1,28 @@
+---
+const engagements = [
+  { title: 'Expertise depuis 2010', text: 'Plus de 15 ans de savoir-faire dans le bâtiment' },
+  { title: 'Respect des délais', text: 'Planning rigoureux et engagements tenus' },
+  { title: 'Accompagnement personnalisé', text: 'Un interlocuteur unique du début à la fin' },
+  { title: 'Matériaux de qualité', text: 'Sélection rigoureuse des meilleurs matériaux' },
+  { title: 'Transparence & devis clair', text: 'Aucune surprise, tout est détaillé' },
+];
+---
+<section class="engagements" id="engagements">
+    <div class="container">
+        <div class="section-header fade-up">
+            <span class="section-tag">Nos valeurs</span>
+            <h2 class="section-title">POURQUOI CHOISIR AXEL SEGURA ?</h2>
+        </div>
+        <div class="engagements-grid">
+            {engagements.map((e, i) => (
+                <div class:list={['engagement-item', 'fade-up', i % 3 > 0 && `delay-${i % 3}`]}>
+                    <div class="engagement-check">✔</div>
+                    <div class="engagement-content">
+                        <h3>{e.title}</h3>
+                        <p>{e.text}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

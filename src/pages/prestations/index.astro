@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Engagements from '../../components/Engagements.astro';
+import Processus from '../../components/Processus.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { PRESTATIONS } from '../../data/prestations';
+import { PHOTOS } from '../../data/photos';
+import { FAQ_GENERALE } from '../../data/faq';
+---
+<Base
+    title="Nos prestations de rénovation à Allauch | Axel SEGURA"
+    description="Rénovation complète, extension de maison, aménagement intérieur, maçonnerie et ravalement de façade à Allauch (13190) et alentours. Artisan Compagnon du Devoir, devis gratuit."
+    path="/prestations"
+    ogImage="/IMG_7239.webp"
+>
+    <PageHero
+        tag="Ce que nous faisons"
+        title="Nos prestations de rénovation à Allauch"
+        subtitle="Du gros œuvre aux finitions, un artisan Compagnon du Devoir pour tous vos travaux à Allauch, Plan-de-Cuques, Aubagne, Gémenos et Marseille."
+        image="/IMG_7239.webp"
+        crumbs={[{ label: 'Prestations', href: '/prestations' }]}
+    />
+
+    <section class="prestations-detail">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-tag">Nos expertises</span>
+                <h2 class="section-title">UN SEUL ARTISAN POUR TOUT VOTRE PROJET</h2>
+                <p class="section-subtitle">Chaque chantier est suivi personnellement par Axel SEGURA, de la première visite à la livraison.</p>
+            </div>
+            <div class="prestation-rows">
+                {PRESTATIONS.map((p, i) => {
+                    const photo = PHOTOS[p.cover];
+                    return (
+                        <article class:list={['prestation-row', 'fade-up', { reverse: i % 2 === 1 }]} id={p.slug}>
+                            <div class="prestation-row-image">
+                                <img src={photo.src} width={photo.width} height={photo.height} loading="lazy" alt={photo.alt}>
+                            </div>
+                            <div class="prestation-row-content">
+                                <div class="prestation-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" set:html={p.icon} />
+                                </div>
+                                <h2>{p.name}</h2>
+                                <p>{p.overview}</p>
+                                <ul class="prestation-highlights">
+                                    {p.highlights.map((h) => <li>{h}</li>)}
+                                </ul>
+                                {p.hasPage
+                                    ? <a href={`/prestations/${p.slug}`} class="btn btn-secondary">{p.name} à Allauch</a>
+                                    : <button class="btn btn-secondary open-devis-modal">Parler de mon projet</button>}
+                            </div>
+                        </article>
+                    );
+                })}
+            </div>
+        </div>
+    </section>
+
+    <Engagements />
+
+    <Processus />
+
+    <Faq items={FAQ_GENERALE} title="VOS QUESTIONS SUR LA RÉNOVATION À ALLAUCH" />
+
+    <CtaBand />
+</Base>

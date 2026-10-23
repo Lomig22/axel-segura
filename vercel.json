@@ -1,4 +1,7 @@
 {
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "redirects": [
     {
       "source": "/:path*",
@@ -28,7 +31,12 @@
     },
     {
       "source": "/renovation-allauch.html",
-      "destination": "/renovation-allauch",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/renovation-allauch",
+      "destination": "/",
       "permanent": true
     }
   ],

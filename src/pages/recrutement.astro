@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Recrutement from '../components/Recrutement.astro';
+---
+<Base
+    title="Recrutement maçon et chef de chantier | Axel SEGURA"
+    description="Axel SEGURA recrute maçons qualifiés, chefs de chantier, apprentis et manœuvres à Allauch (13190). Rejoignez une entreprise familiale du bâtiment qui valorise la transmission."
+    path="/recrutement"
+    ogImage="/4681.webp"
+>
+    <PageHero
+        tag="Rejoignez-nous"
+        title="Recrutement : rejoignez l'équipe Axel SEGURA"
+        subtitle="Maçons, chefs de chantier, apprentis : une entreprise familiale à Allauch qui valorise le savoir-faire et la transmission."
+        image="/4681.webp"
+        crumbs={[{ label: 'Recrutement', href: '/recrutement' }]}
+    />
+
+    <Recrutement />
+</Base>

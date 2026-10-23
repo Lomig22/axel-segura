@@ -1,0 +1,88 @@
+---
+import { EMAIL, PHONE_HREF } from '../data/site';
+---
+<section class="recrutement" id="recrutement">
+    <div class="container">
+        <div class="recrutement-wrapper">
+            <div class="recrutement-header fade-up">
+                <span class="section-tag">Rejoignez-nous</span>
+                <h2 class="section-title">NOUS RECRUTONS</h2>
+                <p class="section-subtitle">Vous êtes passionné par le bâtiment ? Rejoignez une entreprise familiale qui valorise le savoir-faire et la transmission.</p>
+            </div>
+            <div class="recrutement-content">
+                <div class="recrutement-intro fade-up">
+                    <h3>Pourquoi nous rejoindre ?</h3>
+                    <p>Axel SEGURA est une entreprise à taille humaine où chaque collaborateur compte. Nous recherchons des professionnels motivés qui partagent nos valeurs d'excellence, de rigueur et de respect du travail bien fait.</p>
+                </div>
+                <div class="recrutement-grid">
+                    <div class="recrutement-card fade-up">
+                        <div class="recrutement-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                            </svg>
+                        </div>
+                        <h4>Profils recherchés</h4>
+                        <ul>
+                            <li>Maçons qualifiés</li>
+                            <li>Chefs de chantier</li>
+                            <li>Apprentis motivés</li>
+                            <li>Manœuvres expérimentés</li>
+                        </ul>
+                    </div>
+                    <div class="recrutement-card fade-up delay-1">
+                        <div class="recrutement-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h4>Ce que nous offrons</h4>
+                        <ul>
+                            <li>Formation continue</li>
+                            <li>Chantiers variés et stimulants</li>
+                            <li>Ambiance familiale</li>
+                            <li>Évolution professionnelle</li>
+                        </ul>
+                    </div>
+                    <div class="recrutement-card fade-up delay-2">
+                        <div class="recrutement-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                            </svg>
+                        </div>
+                        <h4>Nos valeurs</h4>
+                        <ul>
+                            <li>Respect et bienveillance</li>
+                            <li>Transmission du savoir-faire</li>
+                            <li>Qualité avant tout</li>
+                            <li>Esprit d'équipe</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="recrutement-cta fade-up">
+                    <div class="cta-content">
+                        <h3>Intéressé pour rejoindre l'équipe ?</h3>
+                        <p>Envoyez-nous votre CV et lettre de motivation</p>
+                    </div>
+                    <div class="cta-buttons">
+                        <a href={`mailto:${EMAIL}?subject=Candidature spontanée`} class="btn btn-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <path d="M22 6l-10 7L2 6"/>
+                            </svg>
+                            Postuler par email
+                        </a>
+                        <a href={PHONE_HREF} class="btn btn-secondary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                            </svg>
+                            Nous appeler
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

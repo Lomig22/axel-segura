@@ -1,0 +1,58 @@
+---
+import PhoneIcon from './PhoneIcon.astro';
+import { PHONE_HREF, PHONE_INTL } from '../data/site';
+import { PRESTATIONS_WITH_PAGE, prestationHref } from '../data/prestations';
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+
+const links = [
+  { href: '/notre-histoire', label: 'Notre Histoire' },
+  { href: '/realisations', label: 'Réalisations' },
+  { href: '/recrutement', label: 'Recrutement' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-logo" aria-label="Axel SEGURA - Accueil">
+            <img src="/AXEL-Logo.png" alt="Axel SEGURA - Entreprise Générale du Bâtiment" class="logo-image">
+        </a>
+        <ul class="nav-menu" id="navMenu">
+            <li class="nav-menu-cta-mobile">
+                <button class="nav-cta-devis mobile-cta open-devis-modal">
+                    Demander un devis
+                </button>
+                <a href={PHONE_HREF} class="nav-cta-phone mobile-cta">
+                    <PhoneIcon />
+                    {PHONE_INTL}
+                </a>
+            </li>
+            <li class="nav-item-dropdown">
+                <a href="/prestations" class:list={['nav-link', { active: isActive('/prestations') }]}>Prestations</a>
+                <ul class="nav-dropdown">
+                    {PRESTATIONS_WITH_PAGE.map((p) => (
+                        <li><a href={prestationHref(p)} class:list={{ active: isActive(prestationHref(p)) }}>{p.name}</a></li>
+                    ))}
+                </ul>
+            </li>
+            {links.map((link) => (
+                <li><a href={link.href} class:list={['nav-link', { active: isActive(link.href) }]}>{link.label}</a></li>
+            ))}
+        </ul>
+        <div class="nav-cta-group">
+            <button class="nav-cta-devis open-devis-modal">
+                Demander un devis
+            </button>
+            <a href={PHONE_HREF} class="nav-cta-phone">
+                <PhoneIcon />
+                {PHONE_INTL}
+            </a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navMenu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>

@@ -1,0 +1,56 @@
+---
+import ProjectOptions from './ProjectOptions.astro';
+---
+<div class="modal-overlay" id="devisModal">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="devisModalTitle">
+        <button class="modal-close" id="closeDevisModal" aria-label="Fermer">&times;</button>
+        <p class="modal-title" id="devisModalTitle">Demande de devis gratuit</p>
+        <p class="modal-subtitle">Remplissez le formulaire ci-dessous et nous vous recontacterons dans les plus brefs délais.</p>
+        <form class="devis-form" id="devisForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="01f8b6a1-da09-4c61-a4e6-4bc80c99e0df">
+            <input type="hidden" name="subject" value="Nouvelle demande de devis - Site Axel SEGURA">
+            <input type="hidden" name="from_name" value="Site Axel SEGURA">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="devis-nom">Nom *</label>
+                    <input type="text" id="devis-nom" name="nom" required placeholder="Votre nom">
+                </div>
+                <div class="form-group">
+                    <label for="devis-prenom">Prénom *</label>
+                    <input type="text" id="devis-prenom" name="prenom" required placeholder="Votre prénom">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="devis-email">Email *</label>
+                    <input type="email" id="devis-email" name="email" required placeholder="votre@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="devis-telephone">Téléphone *</label>
+                    <input type="tel" id="devis-telephone" name="telephone" required placeholder="06 XX XX XX XX">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="devis-projet">Type de projet *</label>
+                <select id="devis-projet" name="projet" required>
+                    <ProjectOptions />
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="devis-message">Description du projet *</label>
+                <textarea id="devis-message" name="message" rows="4" required placeholder="Décrivez votre projet en quelques lignes..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit-devis" id="devisBtnSubmit">Envoyer ma demande</button>
+        </form>
+        <div class="devis-success" id="devisSuccess">
+            <div class="contact-success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="48" height="48">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+            </div>
+            <p class="devis-success-title">Demande envoyée !</p>
+            <p>Votre demande de devis a bien été réceptionnée. Nous vous recontacterons dans les plus brefs délais.</p>
+        </div>
+    </div>
+</div>

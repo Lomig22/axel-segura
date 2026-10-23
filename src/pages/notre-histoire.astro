@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Histoire from '../components/Histoire.astro';
+import Stats from '../components/Stats.astro';
+import Engagements from '../components/Engagements.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base
+    title="Notre histoire : artisan Compagnon du Devoir | Axel SEGURA"
+    description="Découvrez Axel SEGURA, artisan du bâtiment à Allauch formé par son père et aux Compagnons du Devoir. Une entreprise familiale au service de vos projets depuis 2010."
+    path="/notre-histoire"
+    ogImage="/Compagnons-du-devoir-8.webp"
+>
+    <PageHero
+        tag="Notre histoire"
+        title="Un artisan Compagnon du Devoir à Allauch"
+        subtitle="Un savoir-faire transmis de père en fils et perfectionné auprès des Compagnons du Devoir, au service de vos projets depuis 2010."
+        image="/IMG_6965.webp"
+        crumbs={[{ label: 'Notre histoire', href: '/notre-histoire' }]}
+    />
+
+    <Histoire />
+
+    <Stats />
+
+    <Engagements />
+
+    <CtaBand title="Travaillons ensemble sur votre projet" />
+</Base>

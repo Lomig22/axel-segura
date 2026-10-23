@@ -1,0 +1,53 @@
+---
+import { SITE_URL } from '../data/site';
+
+export interface Crumb {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  tag?: string;
+  title: string;
+  subtitle?: string;
+  image?: string;
+  /** Trail after "Accueil"; the last crumb is the current page. */
+  crumbs: Crumb[];
+}
+
+const { tag, title, subtitle, image = '/hero-bg.webp', crumbs } = Astro.props;
+const trail = [{ label: 'Accueil', href: '/' }, ...crumbs];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((crumb, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: crumb.label,
+    item: crumb.href === '/' ? `${SITE_URL}/` : `${SITE_URL}${crumb.href}`,
+  })),
+};
+---
+<section class="page-hero" style={`--page-hero-bg: url('${image}')`}>
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+            <ol>
+                {trail.map((crumb, i) => (
+                    <li>
+                        {i < trail.length - 1
+                            ? <a href={crumb.href}>{crumb.label}</a>
+                            : <span aria-current="page">{crumb.label}</span>}
+                    </li>
+                ))}
+            </ol>
+        </nav>
+        <div class="page-hero-content">
+            {tag && <span class="page-hero-tag">{tag}</span>}
+            <h1 class="page-hero-title">{title}</h1>
+            {subtitle && <p class="page-hero-subtitle">{subtitle}</p>}
+            <slot />
+        </div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+</section>

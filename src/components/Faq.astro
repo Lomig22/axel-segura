@@ -1,0 +1,44 @@
+---
+import type { FaqItem } from '../data/faq';
+
+interface Props {
+  items: FaqItem[];
+  title: string;
+  tag?: string;
+  id?: string;
+}
+
+const { items, title, tag = 'Questions fréquentes', id = 'faq' } = Astro.props;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<section class="faq-section" id={id}>
+    <div class="container">
+        <div class="section-header fade-up">
+            <span class="section-tag">{tag}</span>
+            <h2 class="section-title">{title}</h2>
+        </div>
+        <div class="faq-list fade-up">
+            {items.map((item) => (
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>{item.q}</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>{item.a}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</section>

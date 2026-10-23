@@ -1,0 +1,41 @@
+---
+import { ZONES } from '../data/site';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  title = "NOS ZONES D'INTERVENTION",
+  subtitle = 'Axel SEGURA intervient à Allauch et dans toute la périphérie marseillaise',
+} = Astro.props;
+---
+<section class="zones-intervention" id="zones">
+    <div class="container">
+        <div class="section-header fade-up">
+            <span class="section-tag">Où nous intervenons</span>
+            <h2 class="section-title">{title}</h2>
+            <p class="section-subtitle">{subtitle}</p>
+        </div>
+        <slot />
+        <div class="zones-grid fade-up">
+            {ZONES.map((zone) => (
+                <div class="zone-card">
+                    <div class="zone-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3>{zone.name}</h3>
+                    <p class="zone-code">{zone.code}</p>
+                    {zone.primary && <span class="zone-badge zone-primary">Zone principale</span>}
+                </div>
+            ))}
+        </div>
+        <div class="zones-cta fade-up">
+            <p>Votre commune n'est pas dans la liste ? <a href="/contact">Contactez-nous</a>, nous étudions chaque demande.</p>
+        </div>
+    </div>
+</section>

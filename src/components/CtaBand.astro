@@ -1,0 +1,33 @@
+---
+import PhoneIcon from './PhoneIcon.astro';
+import { PHONE, PHONE_HREF } from '../data/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const {
+  title = 'Un projet de rénovation à Allauch ?',
+  text = 'Parlons-en : visite sur place et devis détaillé, gratuits et sans engagement.',
+} = Astro.props;
+// French typography: keep "?" and "!" attached to the previous word.
+const displayTitle = title.replace(/ ([?!:])/g, '\u00a0$1');
+---
+<section class="cta-band">
+    <div class="container">
+        <div class="cta-band-inner fade-up">
+            <div class="cta-band-text">
+                <h2>{displayTitle}</h2>
+                <p>{text}</p>
+            </div>
+            <div class="cta-band-buttons">
+                <button class="btn btn-primary open-devis-modal">Demander un devis gratuit</button>
+                <a href={PHONE_HREF} class="btn btn-outline-light">
+                    <PhoneIcon margin={0} />
+                    {PHONE}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
