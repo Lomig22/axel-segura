@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import PhotoGrid from './PhotoGrid.astro';
+import Testimonials from './Testimonials.astro';
+import Processus from './Processus.astro';
+import Faq from './Faq.astro';
+import CtaBand from './CtaBand.astro';
+import PhoneIcon from './PhoneIcon.astro';
+import { MARSEILLE_ARRONDISSEMENTS, type LocalPage } from '../data/local';
+import { PRESTATIONS } from '../data/prestations';
+import { PHOTOS } from '../data/photos';
+import { avisByIds } from '../data/avis';
+import { BUSINESS_ID, PHONE, PHONE_HREF, SITE_URL } from '../data/site';
+
+interface Props {
+  page: LocalPage;
+}
+
+const { page } = Astro.props;
+const cover = PHOTOS[page.cover];
+const services = page.services.map((slug) => PRESTATIONS.find((p) => p.slug === slug)!);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: page.h1,
+  serviceType: page.serviceType,
+  description: page.metaDescription,
+  url: `${SITE_URL}${page.path}`,
+  image: `${SITE_URL}${cover.src}`,
+  provider: { '@id': BUSINESS_ID },
+  areaServed: { '@type': 'City', name: 'Marseille' },
+};
+---
+<Base
+    title={page.metaTitle}
+    description={page.metaDescription}
+    path={page.path}
+    ogImage={cover.src}
+    schemas={[serviceSchema]}
+>
+    <PageHero
+        tag="Tous arrondissements de Marseille"
+        title={page.h1}
+        subtitle={page.heroSubtitle}
+        image={cover.src}
+        crumbs={[{ label: page.h1, href: page.path }]}
+    >
+        <div class="page-hero-buttons">
+            <button class="btn btn-primary open-devis-modal">Demander un devis gratuit</button>
+            <a href={PHONE_HREF} class="btn btn-outline-light"><PhoneIcon margin={0} /> {PHONE}</a>
+        </div>
+    </PageHero>
+
+    <section class="service-intro">
+        <div class="container">
+            <div class="service-intro-wrapper">
+                <div class="service-intro-text fade-up">
+                    {page.intro.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+                <aside class="service-aside fade-up delay-1">
+                    <p class="service-aside-title">Pourquoi nous confier votre projet&nbsp;?</p>
+                    <ul>
+                        <li>Artisan formé aux Compagnons du Devoir</li>
+                        <li>Plus de 15 ans d'expérience, depuis 2010</li>
+                        <li>+27 avis 5 étoiles sur Google</li>
+                        <li>Devis gratuit et détaillé</li>
+                        <li>Garantie décennale</li>
+                    </ul>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="related-services local-services">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-tag">Nos expertises</span>
+                <h2 class="section-title">{page.servicesTitle.toUpperCase()}</h2>
+            </div>
+            <div class="related-grid">
+                {services.map((p) => (
+                    <a href={`/prestations/${p.slug}`} class="related-card fade-up">
+                        <div class="prestation-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" set:html={p.icon} />
+                        </div>
+                        <span class="related-card-title">{p.name}</span>
+                        <span class="related-card-text">{p.short}</span>
+                        <span class="prestation-more">En savoir plus <span aria-hidden="true">→</span></span>
+                    </a>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="arrondissements">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-tag">Où nous intervenons</span>
+                <h2 class="section-title">TOUT MARSEILLE ET SES ENVIRONS</h2>
+                <p class="section-subtitle">Depuis Allauch, nous intervenons dans tous les arrondissements de Marseille et dans les communes voisines.</p>
+            </div>
+            <ul class="arrondissement-list fade-up">
+                {MARSEILLE_ARRONDISSEMENTS.map((a) => (
+                    <li>{a.label} <span>{a.code}</span></li>
+                ))}
+                <li class="arrondissement-home"><a href="/">Allauch <span>13190</span></a></li>
+                <li>Plan-de-Cuques <span>13380</span></li>
+                <li>Aubagne <span>13400</span></li>
+                <li>Gémenos <span>13420</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="service-photos">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-tag">Nos chantiers</span>
+                <h2 class="section-title">EXEMPLES DE RÉALISATIONS</h2>
+            </div>
+            <PhotoGrid photos={page.photos} />
+            <div class="section-link fade-up">
+                <a href="/realisations" class="btn btn-secondary">Voir toutes nos réalisations</a>
+            </div>
+        </div>
+    </section>
+
+    <Testimonials avis={avisByIds(page.avis)} title="ILS NOUS ONT FAIT CONFIANCE" moreLink googleCta={false} />
+
+    <Processus />
+
+    <Faq items={page.faq} title={`VOS QUESTIONS : ${page.h1.toUpperCase()}`} />
+
+    <CtaBand title={`Votre projet à Marseille ?`} />
+</Base>

@@ -39,14 +39,14 @@ export const PRESTATIONS: Prestation[] = [
     highlights: ['Gros œuvre et second œuvre', 'Redistribution des pièces', 'Finitions soignées'],
     cover: 'sejour',
     page: {
-      metaTitle: 'Rénovation complète de maison à Allauch | Axel SEGURA',
+      metaTitle: 'Rénovation de maison à Allauch et Marseille | Axel SEGURA',
       metaDescription:
-        "Rénovation complète de maison et d'appartement à Allauch (13190) : gros œuvre, second œuvre et finitions avec un seul interlocuteur. Artisan Compagnon du Devoir, devis gratuit.",
+        "Rénovation complète de maison et d'appartement à Allauch et Marseille : gros œuvre, second œuvre et finitions avec un seul interlocuteur. Artisan formé aux Compagnons du Devoir, devis gratuit.",
       h1: 'Rénovation complète de maison à Allauch',
       heroSubtitle:
         "Du gros œuvre aux finitions, un seul interlocuteur pour transformer votre maison ou votre appartement à Allauch et dans ses environs.",
       intro: [
-        "Vous venez d'acheter une bastide à rafraîchir, une villa des années 80 à remettre au goût du jour ou un appartement à moderniser ? Axel SEGURA prend en charge la rénovation complète de votre logement à Allauch (13190), Plan-de-Cuques, Aubagne, Gémenos et dans les 12e et 13e arrondissements de Marseille.",
+        "Vous venez d'acheter une bastide à rafraîchir, une villa des années 80 à remettre au goût du jour ou un appartement à moderniser ? Axel SEGURA prend en charge la rénovation complète de votre logement à Allauch (13190), Plan-de-Cuques, Aubagne, Gémenos et dans tout Marseille.",
         "Formé aux Compagnons du Devoir et artisan depuis 2010, Axel SEGURA reste votre interlocuteur unique du premier rendez-vous à la remise des clés. Vous n'avez pas à jongler entre plusieurs entreprises : le chantier est planifié, suivi et livré dans les délais annoncés.",
       ],
       worksTitle: 'Ce que comprend une rénovation complète',
@@ -84,6 +84,61 @@ export const PRESTATIONS: Prestation[] = [
     },
   },
   {
+    slug: 'peinture',
+    hasPage: true,
+    name: 'Peinture',
+    short: 'Peinture intérieure, extérieure et façades, avec une préparation soignée et des peintures haut de gamme.',
+    icon: '<rect x="2" y="3" width="16" height="6" rx="2"/><path d="M18 6h2a2 2 0 012 2v2a2 2 0 01-2 2h-8v3"/><rect x="10" y="15" width="4" height="7" rx="1"/>',
+    overview:
+      "Murs, plafonds, boiseries, façades, murets : la peinture est une grande partie de notre activité. Préparation minutieuse des supports et peintures haut de gamme pour un résultat net et durable.",
+    highlights: ['Peinture intérieure', 'Peinture extérieure et façades', 'Finitions haut de gamme'],
+    cover: 'chambre2',
+    page: {
+      metaTitle: 'Peinture intérieure et extérieure à Allauch | Axel SEGURA',
+      metaDescription:
+        "Peintre à Allauch : peinture intérieure, extérieure et de façade, préparation des supports et finitions soignées avec des peintures haut de gamme. Devis gratuit.",
+      h1: 'Peinture intérieure et extérieure à Allauch',
+      heroSubtitle:
+        'Peinture intérieure, extérieure et façades : une préparation minutieuse et des finitions haut de gamme, pour un résultat qui dure.',
+      intro: [
+        "La peinture représente une grande partie de l'activité d'Axel SEGURA. Murs et plafonds, boiseries, façades, murets : nous intervenons en maison comme en appartement, à Allauch, dans tout Marseille et dans les communes voisines.",
+        "Un beau résultat se joue d'abord dans la préparation : protection des lieux, rebouchage, ponçage, sous-couche adaptée. Nous travaillons avec des peintures haut de gamme et prenons le temps nécessaire, y compris dans les intérieurs les plus délicats.",
+      ],
+      worksTitle: 'Nos travaux de peinture',
+      works: [
+        { title: 'Peinture intérieure', text: 'Murs et plafonds de vos pièces de vie, chambres, cuisines et salles de bain, avec des peintures adaptées à chaque pièce.' },
+        { title: 'Préparation des supports', text: 'Protection des sols et du mobilier, rebouchage, enduit, ponçage et sous-couche : la base d’une finition impeccable.' },
+        { title: 'Boiseries et menuiseries', text: 'Portes, plinthes, encadrements et escaliers repeints avec soin.' },
+        { title: 'Peinture extérieure et façades', text: 'Peintures de façade résistantes au soleil et aux intempéries, pour protéger et embellir vos murs.' },
+        { title: 'Murets, portails et murs d’enceinte', text: 'Remise en peinture des éléments extérieurs pour un ensemble cohérent avec votre façade.' },
+        { title: 'Finitions décoratives', text: 'Soubassements, murs bicolores, teintes sur mesure : des finitions qui donnent du caractère à vos pièces.' },
+      ],
+      extra: {
+        title: 'Une peinture qui respecte votre intérieur',
+        paragraphs: [
+          "Sols bâchés, mobilier protégé, chantier rangé chaque soir : nous laissons les lieux aussi propres que possible. Nos clients le soulignent régulièrement dans leurs avis, notamment pour des appartements décorés aux accès complexes.",
+          "Pour une façade abîmée (fissures, enduit qui se décolle), la peinture seule ne suffit pas : découvrez notre prestation de ravalement de façade, qui traite le support avant la mise en peinture.",
+        ],
+      },
+      photos: ['chambre2', 'chambre1', 'facade1', 'facade2'],
+      avis: ['gauthier', 'sabrie'],
+      faq: [
+        {
+          q: 'Quel est le prix de travaux de peinture ?',
+          a: "Il dépend de la surface, de l'état des supports et du niveau de finition souhaité. Après une visite sur place, nous vous remettons un devis gratuit et détaillé, sans engagement.",
+        },
+        {
+          q: 'Quelle peinture pour une salle de bain ou une cuisine ?',
+          a: 'On privilégie une peinture adaptée aux pièces humides, lessivable et résistante à la condensation. Nous vous conseillons le produit adapté à chaque pièce.',
+        },
+        {
+          q: 'Intervenez-vous dans tout Marseille ?',
+          a: 'Oui. Nous intervenons à Allauch et dans tout Marseille, ainsi qu’à Plan-de-Cuques, Aubagne et Gémenos, en maison comme en appartement.',
+        },
+      ],
+    },
+  },
+  {
     slug: 'extension-maison',
     hasPage: true,
     name: 'Extension de maison',
@@ -94,9 +149,9 @@ export const PRESTATIONS: Prestation[] = [
     highlights: ['Extension de plain-pied', 'Surélévation', 'Véranda maçonnée'],
     cover: 'dalle',
     page: {
-      metaTitle: 'Extension de maison à Allauch (13190) | Axel SEGURA',
+      metaTitle: 'Extension de maison à Allauch et Marseille | Axel SEGURA',
       metaDescription:
-        "Agrandissement de maison à Allauch : extension maçonnée, surélévation, véranda en dur. Conseils sur les démarches (PLU, permis), artisan Compagnon du Devoir. Devis gratuit.",
+        "Agrandissement de maison à Allauch et Marseille : extension maçonnée, surélévation, véranda en dur. Conseils sur les démarches (PLU, permis), artisan formé aux Compagnons du Devoir. Devis gratuit.",
       h1: 'Extension de maison à Allauch',
       heroSubtitle:
         "Gagnez des mètres carrés sans déménager : une extension maçonnée en harmonie avec votre maison, de la fondation aux finitions.",
@@ -148,9 +203,9 @@ export const PRESTATIONS: Prestation[] = [
     highlights: ['Cloisons et ouvertures', 'Rangements sur mesure', 'Sols et peinture'],
     cover: 'bibliotheque',
     page: {
-      metaTitle: 'Aménagement intérieur à Allauch | Axel SEGURA',
+      metaTitle: 'Aménagement intérieur Allauch et Marseille | Axel SEGURA',
       metaDescription:
-        "Aménagement intérieur à Allauch et Marseille : cloisons, ouverture de murs, combles, rangements sur mesure, sols et peinture haut de gamme. Artisan Compagnon du Devoir, devis gratuit.",
+        "Aménagement intérieur à Allauch et Marseille : cloisons, ouverture de murs, combles, rangements sur mesure, sols et peinture haut de gamme. Artisan formé aux Compagnons du Devoir, devis gratuit.",
       h1: 'Aménagement intérieur à Allauch',
       heroSubtitle:
         "Des espaces repensés pour votre quotidien : cloisons, ouvertures, rangements sur mesure et finitions soignées.",
@@ -180,7 +235,7 @@ export const PRESTATIONS: Prestation[] = [
         },
         {
           q: 'Intervenez-vous en appartement ?',
-          a: 'Oui, en maison comme en appartement, à Allauch, Plan-de-Cuques, Aubagne, Gémenos et dans les 12e et 13e arrondissements de Marseille. Nous laissons les lieux aussi propres que possible à la fin de chaque intervention.',
+          a: 'Oui, en maison comme en appartement, à Allauch, Plan-de-Cuques, Aubagne, Gémenos et dans tout Marseille. Nous laissons les lieux aussi propres que possible à la fin de chaque intervention.',
         },
       ],
     },
@@ -192,13 +247,13 @@ export const PRESTATIONS: Prestation[] = [
     short: 'Travaux de maçonnerie traditionnelle et moderne pour tous types de projets.',
     icon: '<rect x="1" y="6" width="22" height="12" rx="2"/><path d="M1 10h22M6 14h2M12 14h6"/>',
     overview:
-      'Murs de clôture et de soutènement, dalles, terrasses, piliers, murs porteurs : une maçonnerie traditionnelle et moderne, réalisée par un Compagnon du Devoir.',
+      'Murs de clôture et de soutènement, dalles, terrasses, piliers, murs porteurs : une maçonnerie traditionnelle et moderne, réalisée par un artisan formé aux Compagnons du Devoir.',
     highlights: ['Murs de clôture et soutènement', 'Dalles et terrasses', 'Parement pierre'],
     cover: 'soutenement1',
     page: {
-      metaTitle: 'Maçon à Allauch (13190) - Maçonnerie générale | Axel SEGURA',
+      metaTitle: 'Maçon à Allauch et Marseille | Axel SEGURA',
       metaDescription:
-        "Maçon à Allauch : murs de clôture et de soutènement, dalles, terrasses, piliers, reprises en sous-œuvre. Maçonnerie traditionnelle et moderne par un Compagnon du Devoir. Devis gratuit.",
+        "Maçon à Allauch et Marseille : murs de clôture et de soutènement, dalles, terrasses, piliers, reprises en sous-œuvre. Maçonnerie traditionnelle et moderne, artisan formé aux Compagnons du Devoir.",
       h1: 'Maçon à Allauch : maçonnerie générale',
       heroSubtitle:
         'Murs, dalles, soutènements, terrasses : une maçonnerie solide et soignée, réalisée dans les règles de l’art.',
@@ -250,9 +305,9 @@ export const PRESTATIONS: Prestation[] = [
     highlights: ['Traitement des fissures', 'Enduits teintés', 'Peinture de façade'],
     cover: 'facade1',
     page: {
-      metaTitle: 'Ravalement de façade à Allauch | Axel SEGURA',
+      metaTitle: 'Ravalement de façade Allauch et Marseille | Axel SEGURA',
       metaDescription:
-        "Ravalement de façade à Allauch et alentours : nettoyage, reprise des fissures, enduit et peinture adaptés aux maisons provençales. Devis gratuit, garantie décennale.",
+        "Ravalement de façade à Allauch, Marseille et alentours : nettoyage, reprise des fissures, enduit et peinture adaptés aux maisons provençales. Devis gratuit, garantie décennale.",
       h1: 'Ravalement de façade à Allauch',
       heroSubtitle:
         'Redonnez éclat et protection à votre maison avec un ravalement adapté au bâti provençal.',

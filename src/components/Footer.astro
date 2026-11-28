@@ -7,7 +7,7 @@ import { EMAIL, PHONE, PHONE_HREF } from '../data/site';
         <div class="footer-content">
             <div class="footer-brand">
                 <span class="footer-logo">AXEL SEGURA</span>
-                <p>Entreprise Générale du Bâtiment<br>Rénovation à Allauch (13190)</p>
+                <p>Entreprise Générale du Bâtiment<br>Rénovation à Allauch (13190) et dans tout Marseille</p>
                 <p class="footer-contact">
                     <a href={PHONE_HREF}>{PHONE}</a><br>
                     <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -17,8 +17,15 @@ import { EMAIL, PHONE, PHONE_HREF } from '../data/site';
                 <div class="footer-col">
                     <p class="footer-col-title">Prestations</p>
                     {PRESTATIONS_WITH_PAGE.map((p) => (
-                        <a href={prestationHref(p)}>{p.name} à Allauch</a>
+                        <a href={prestationHref(p)}>{p.name}</a>
                     ))}
+                </div>
+                <div class="footer-col">
+                    <p class="footer-col-title">Zones d'intervention</p>
+                    <a href="/">Rénovation à Allauch</a>
+                    <a href="/renovation-marseille">Rénovation à Marseille</a>
+                    <a href="/peintre-marseille">Peintre à Marseille</a>
+                    <a href="/contact#zones">Plan-de-Cuques, Aubagne, Gémenos</a>
                 </div>
                 <div class="footer-col">
                     <p class="footer-col-title">L'entreprise</p>

@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title = "NOS ZONES D'INTERVENTION",
-  subtitle = 'Axel SEGURA intervient à Allauch et dans toute la périphérie marseillaise',
+  subtitle = 'Axel SEGURA intervient à Allauch, dans tout Marseille et dans les communes voisines',
 } = Astro.props;
 ---
 <section class="zones-intervention" id="zones">
@@ -20,19 +20,22 @@ const {
         </div>
         <slot />
         <div class="zones-grid fade-up">
-            {ZONES.map((zone) => (
-                <div class="zone-card">
-                    <div class="zone-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
-                            <circle cx="12" cy="10" r="3"/>
-                        </svg>
-                    </div>
-                    <h3>{zone.name}</h3>
-                    <p class="zone-code">{zone.code}</p>
-                    {zone.primary && <span class="zone-badge zone-primary">Zone principale</span>}
-                </div>
-            ))}
+            {ZONES.map((zone) => {
+                const Card = zone.href ? 'a' : 'div';
+                return (
+                    <Card class="zone-card" href={zone.href}>
+                        <div class="zone-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <h3>{zone.name}</h3>
+                        <p class="zone-code">{zone.code}</p>
+                        {zone.primary && <span class="zone-badge zone-primary">Zone principale</span>}
+                    </Card>
+                );
+            })}
         </div>
         <div class="zones-cta fade-up">
             <p>Votre commune n'est pas dans la liste ? <a href="/contact">Contactez-nous</a>, nous étudions chaque demande.</p>

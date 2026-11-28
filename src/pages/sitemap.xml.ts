@@ -6,6 +6,8 @@ const pages: { path: string; changefreq: string; priority: string }[] = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/prestations', changefreq: 'monthly', priority: '0.9' },
   ...PRESTATIONS_WITH_PAGE.map((p) => ({ path: `/prestations/${p.slug}`, changefreq: 'monthly', priority: '0.9' })),
+  { path: '/renovation-marseille', changefreq: 'monthly', priority: '0.9' },
+  { path: '/peintre-marseille', changefreq: 'monthly', priority: '0.9' },
   { path: '/realisations', changefreq: 'monthly', priority: '0.8' },
   { path: '/contact', changefreq: 'yearly', priority: '0.8' },
   { path: '/notre-histoire', changefreq: 'yearly', priority: '0.6' },

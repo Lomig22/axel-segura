@@ -4108,7 +4108,7 @@ section {
 
 .related-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 20px;
 }
 
@@ -4148,9 +4148,12 @@ section {
     margin-top: 10px;
 }
 
-/* Footer columns */
-.footer-content {
-    align-items: flex-start;
+/* Footer: everything centred, on desktop and mobile */
+.footer .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 44px;
 }
 
 .footer-contact {
@@ -4163,12 +4166,15 @@ section {
 
 .footer-columns {
     display: flex;
-    gap: 64px;
+    justify-content: center;
+    gap: 72px;
+    width: 100%;
 }
 
 .footer-col {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 10px;
 }
 
@@ -4190,13 +4196,24 @@ section {
     color: var(--color-accent);
 }
 
+.footer .footer-bottom {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+}
+
+.footer .footer-legal {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
 .not-found {
     min-height: 70vh;
 }
 
 @media (max-width: 1024px) {
-    .service-works-grid,
-    .related-grid {
+    .service-works-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -4277,13 +4294,7 @@ section {
 
     .footer-columns {
         flex-direction: column;
-        gap: 28px;
-        align-items: center;
-        text-align: center;
-    }
-
-    .footer-col {
-        align-items: center;
+        gap: 32px;
     }
 
     .zones-intro {
@@ -4298,6 +4309,75 @@ section {
     }
 
     .photo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Marseille landing pages */
+.local-services .related-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.related-card-text {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-gray);
+}
+
+.arrondissements {
+    background: var(--color-white);
+}
+
+.arrondissement-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.arrondissement-list li,
+.arrondissement-list a {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-anthracite);
+    background: var(--color-off-white);
+    border: 1px solid var(--color-border);
+    border-radius: 50px;
+}
+
+.arrondissement-list li span {
+    margin-left: 4px;
+    font-size: 0.8rem;
+    color: var(--color-gray);
+}
+
+.arrondissement-list .arrondissement-home {
+    padding: 0;
+    border: none;
+}
+
+.arrondissement-list .arrondissement-home a {
+    display: inline-block;
+    background: #DBECEB;
+}
+
+a.zone-card {
+    color: inherit;
+}
+
+@media (max-width: 1024px) {
+    .local-services .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .local-services .related-grid,
+    .related-grid {
         grid-template-columns: 1fr;
     }
 }

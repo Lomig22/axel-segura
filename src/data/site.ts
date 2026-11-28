@@ -7,13 +7,12 @@ export const PHONE_HREF = 'tel:+33613564401';
 export const EMAIL = 'axel.segura13.AS@gmail.com';
 export const GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJP8UVx1VnPUYR8DbLEZD-fRQ';
 
-export const ZONES = [
-  { name: 'Allauch', code: '13190', primary: true },
+export const ZONES: { name: string; code: string; primary?: boolean; href?: string }[] = [
+  { name: 'Allauch', code: '13190', primary: true, href: '/' },
+  { name: 'Marseille', code: 'Tous arrondissements', primary: true, href: '/renovation-marseille' },
   { name: 'Plan-de-Cuques', code: '13380' },
   { name: 'Aubagne', code: '13400' },
   { name: 'Gémenos', code: '13420' },
-  { name: 'Marseille 12e', code: '13012' },
-  { name: 'Marseille 13e', code: '13013' },
 ];
 
 export const AREA_SERVED = ['Allauch', 'Plan-de-Cuques', 'Aubagne', 'Gémenos', 'Marseille'].map((name) => ({
@@ -52,7 +51,7 @@ export const localBusinessSchema = {
     closes: '18:00',
   },
   description:
-    'Entreprise générale du bâtiment à Allauch (13190), spécialisée en rénovation complète, maçonnerie, extension de maison, aménagement intérieur et ravalement de façade. Artisan Compagnon du Devoir depuis 2010.',
+    'Entreprise générale du bâtiment à Allauch (13190), intervenant dans tout Marseille, spécialisée en rénovation complète, peinture, maçonnerie, extension de maison, aménagement intérieur et ravalement de façade. Artisan formé aux Compagnons du Devoir, en activité depuis 2010.',
   aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: '5',
