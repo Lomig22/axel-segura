@@ -12,6 +12,7 @@ import PhoneIcon from '../../components/PhoneIcon.astro';
 import { PRESTATIONS_WITH_PAGE, type Prestation } from '../../data/prestations';
 import { PHOTOS } from '../../data/photos';
 import { avisByIds } from '../../data/avis';
+import { formatRating, getReviewStats } from '../../data/google-reviews';
 import { AREA_SERVED, BUSINESS_ID, PHONE, PHONE_HREF, SITE_URL } from '../../data/site';
 
 export function getStaticPaths() {
@@ -26,6 +27,7 @@ interface Props {
 }
 
 const { prestation } = Astro.props;
+const stats = await getReviewStats();
 const page = prestation.page!;
 const path = `/prestations/${prestation.slug}`;
 const cover = PHOTOS[prestation.cover];
@@ -79,7 +81,7 @@ const serviceSchema = {
                     <ul>
                         <li>Artisan formé aux Compagnons du Devoir</li>
                         <li>Plus de 15 ans d'expérience, depuis 2010</li>
-                        <li>+27 avis 5 étoiles sur Google</li>
+                        <li>Note de {formatRating(stats.rating)} sur {stats.count} avis Google</li>
                         <li>Devis gratuit et détaillé</li>
                         <li>Garantie décennale</li>
                     </ul>

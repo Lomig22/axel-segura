@@ -3,6 +3,9 @@ export interface Avis {
   name: string;
   date: string;
   text: string;
+  /** Set for reviews pulled live from Google. */
+  rating?: number;
+  authorUri?: string;
 }
 
 export const AVIS: Avis[] = [

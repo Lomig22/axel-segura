@@ -4381,3 +4381,20 @@ a.zone-card {
         grid-template-columns: 1fr;
     }
 }
+
+/* Reviews pulled from Google */
+.author-name a {
+    color: inherit;
+}
+
+.author-name a:hover {
+    color: var(--color-accent-dark);
+}
+
+.testimonial-source {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.75rem;
+    color: var(--color-gray);
+    text-align: right;
+}

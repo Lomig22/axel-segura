@@ -3,6 +3,7 @@ import Nav from '../components/Nav.astro';
 import DevisModal from '../components/DevisModal.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_URL, localBusinessSchema } from '../data/site';
+import { getReviewStats } from '../data/google-reviews';
 
 interface Props {
   title: string;
@@ -17,7 +18,12 @@ interface Props {
 const { title, description, path, ogImage = '/hero-bg.webp', preloadImage, schemas = [] } = Astro.props;
 const canonical = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
 const fontsHref = 'https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap';
-const allSchemas = [localBusinessSchema, ...schemas];
+const stats = await getReviewStats();
+const businessSchema = {
+  ...localBusinessSchema,
+  aggregateRating: { ...localBusinessSchema.aggregateRating, ratingValue: String(stats.rating), reviewCount: String(stats.count) },
+};
+const allSchemas = [businessSchema, ...schemas];
 ---
 <!DOCTYPE html>
 <html lang="fr">

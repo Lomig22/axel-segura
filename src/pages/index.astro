@@ -7,7 +7,10 @@ import Testimonials from '../components/Testimonials.astro';
 import Processus from '../components/Processus.astro';
 import Zones from '../components/Zones.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { AVIS } from '../data/avis';
+import { formatRating, getAllAvis, getReviewStats } from '../data/google-reviews';
+
+const stats = await getReviewStats();
+const latestAvis = (await getAllAvis()).slice(0, 3);
 ---
 <Base
     title="Axel SEGURA | Rénovation à Allauch et Marseille"
@@ -61,8 +64,8 @@ import { AVIS } from '../data/avis';
                                 <svg viewBox="0 0 24 24" fill="#FBBC05" width="18" height="18"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                             ))}
                         </div>
-                        <span class="google-rating">5/5</span>
-                        <span class="google-reviews-count">basé sur +27 avis</span>
+                        <span class="google-rating">{formatRating(stats.rating)}</span>
+                        <span class="google-reviews-count">basé sur {stats.count} avis</span>
                     </div>
                 </div>
             </div>
@@ -108,7 +111,7 @@ import { AVIS } from '../data/avis';
         </div>
     </section>
 
-    <Testimonials avis={AVIS.slice(0, 3)} moreLink id="avis" />
+    <Testimonials avis={latestAvis} moreLink id="avis" />
 
     <Processus />
 

@@ -1,5 +1,6 @@
 ---
-import { AVIS, type Avis } from '../data/avis';
+import type { Avis } from '../data/avis';
+import { formatRating, getAllAvis, getReviewStats } from '../data/google-reviews';
 import { GOOGLE_REVIEW_URL } from '../data/site';
 
 interface Props {
@@ -13,11 +14,12 @@ interface Props {
   id?: string;
 }
 
+const stats = await getReviewStats();
 const {
-  avis = AVIS,
+  avis = await getAllAvis(),
   visible,
   title = 'CE QUE NOS CLIENTS DISENT DE NOUS',
-  subtitle = '+27 avis 5 étoiles sur Google',
+  subtitle = `Note de ${formatRating(stats.rating)} sur ${stats.count} avis Google`,
   moreLink = false,
   googleCta = true,
   id = 'avis',
@@ -38,11 +40,11 @@ const {
                         <div class="testimonial-author">
                             <div class="author-avatar">{a.name.charAt(0)}</div>
                             <div class="author-info">
-                                <p class="author-name">{a.name}</p>
-                                <div class="testimonial-stars" aria-label="5 étoiles sur 5">★★★★★</div>
+                                <p class="author-name">{a.authorUri ? <a href={a.authorUri} target="_blank" rel="noopener nofollow">{a.name}</a> : a.name}</p>
+                                <div class="testimonial-stars" aria-label={`${a.rating ?? 5} étoiles sur 5`}>{'★'.repeat(a.rating ?? 5)}</div>
                             </div>
                         </div>
-                        <span class="testimonial-date">{a.date}</span>
+                        <span class="testimonial-date">{a.date}{a.authorUri && <span class="testimonial-source">Avis Google</span>}</span>
                     </div>
                     <p class="testimonial-text">{a.text}</p>
                 </div>
