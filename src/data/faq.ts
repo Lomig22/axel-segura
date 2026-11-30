@@ -14,7 +14,7 @@ export const FAQ_GENERALE: FaqItem[] = [
   },
   {
     q: "Intervenez-vous dans les communes autour d'Allauch ?",
-    a: "Oui, en plus d'Allauch (13190), nous intervenons régulièrement à dans tout Marseille, à Plan-de-Cuques, Aubagne et Gémenos. Contactez-nous pour vérifier la disponibilité sur votre commune.",
+    a: "Oui, en plus d'Allauch (13190), nous intervenons régulièrement dans tout Marseille, ainsi qu'à Plan-de-Cuques, Aubagne et Gémenos. Contactez-nous pour vérifier la disponibilité sur votre commune.",
   },
   {
     q: 'Vos travaux sont-ils garantis ?',
