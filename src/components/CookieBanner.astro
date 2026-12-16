@@ -1,0 +1,76 @@
+<!--
+  Google Analytics only loads after the visitor accepts (CNIL rules).
+  The choice is kept 13 months, then asked again. "Gérer les cookies" in the
+  footer reopens the banner.
+-->
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-banner-title" aria-live="polite" hidden>
+    <p class="cookie-banner-title" id="cookie-banner-title">Cookies de mesure d'audience</p>
+    <p class="cookie-banner-text">
+        Avec votre accord, nous utilisons Google Analytics pour mesurer la fréquentation du site et l'améliorer.
+        Aucun cookie publicitaire.
+        <a href="/politique-confidentialite#cookies">En savoir plus</a>
+    </p>
+    <div class="cookie-banner-actions">
+        <button type="button" class="cookie-btn" data-consent="denied">Refuser</button>
+        <button type="button" class="cookie-btn" data-consent="granted">Accepter</button>
+    </div>
+</div>
+
+<script is:inline>
+(function () {
+    var KEY = 'cookie-consent';
+    var MAX_AGE = 1000 * 60 * 60 * 24 * 395; // ~13 months
+    var GA_ID = 'G-M253PGZ523';
+    var banner = document.getElementById('cookie-banner');
+
+    function read() {
+        try {
+            var saved = JSON.parse(localStorage.getItem(KEY));
+            if (saved && Date.now() - saved.at < MAX_AGE) return saved.value;
+        } catch (e) {}
+        return null;
+    }
+
+    function loadAnalytics() {
+        if (window.__gaLoaded) return;
+        window.__gaLoaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+    }
+
+    function clearAnalyticsCookies() {
+        document.cookie.split(';').forEach(function (c) {
+            var name = c.split('=')[0].trim();
+            if (name.indexOf('_ga') !== 0) return;
+            var host = location.hostname.replace(/^www\./, '');
+            ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+                document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+            });
+        });
+    }
+
+    function choose(value) {
+        localStorage.setItem(KEY, JSON.stringify({ value: value, at: Date.now() }));
+        banner.hidden = true;
+        if (value === 'granted') loadAnalytics();
+        else if (window.__gaLoaded) { clearAnalyticsCookies(); location.reload(); }
+    }
+
+    banner.querySelectorAll('[data-consent]').forEach(function (btn) {
+        btn.addEventListener('click', function () { choose(btn.dataset.consent); });
+    });
+    document.querySelectorAll('.open-cookie-settings').forEach(function (link) {
+        link.addEventListener('click', function (e) { e.preventDefault(); banner.hidden = false; });
+    });
+
+    var consent = read();
+    if (consent === 'granted') loadAnalytics();
+    else if (consent === null) banner.hidden = false;
+})();
+</script>
