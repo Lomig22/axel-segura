@@ -10,7 +10,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { formatRating, getAllAvis, getReviewStats } from '../data/google-reviews';
 
 const stats = await getReviewStats();
-const latestAvis = (await getAllAvis()).slice(0, 3);
+const allAvis = await getAllAvis();
 ---
 <Base
     title="Axel SEGURA | Rénovation à Allauch et Marseille"
@@ -111,7 +111,7 @@ const latestAvis = (await getAllAvis()).slice(0, 3);
         </div>
     </section>
 
-    <Testimonials avis={latestAvis} moreLink id="avis" />
+    <Testimonials avis={allAvis} visible={3} id="avis" />
 
     <Processus />
 
