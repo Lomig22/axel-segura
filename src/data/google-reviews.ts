@@ -8,7 +8,8 @@ import { AVIS, type Avis } from './avis';
  */
 
 const DEFAULT_PLACE_ID = 'ChIJP8UVx1VnPUYR8DbLEZD-fRQ';
-const FALLBACK_STATS = { rating: 5, count: 27 };
+/** Listing as of 17/12/2026: 43 × 5★ + 1 × 4★ (Google shows 5,0). */
+const FALLBACK_STATS = { rating: 5, count: 44 };
 
 export interface ReviewStats {
   rating: number;
@@ -82,8 +83,14 @@ export async function getAllAvis(): Promise<Avis[]> {
       rating: r.rating,
       authorUri: r.authorAttribution?.uri,
     }));
+  // A review can be both live and in avis.ts, sometimes under a renamed Google profile.
+  const key = (t: string) => t.toLowerCase().replace(/[^\p{L}]/gu, '').slice(0, 60);
   const shownNames = new Set(fromGoogle.map((a) => a.name.toLowerCase()));
-  return [...fromGoogle, ...AVIS.filter((a) => !shownNames.has(a.name.toLowerCase()))];
+  const shownTexts = new Set(fromGoogle.map((a) => key(a.text)));
+  return [
+    ...fromGoogle,
+    ...AVIS.filter((a) => !shownNames.has(a.name.toLowerCase()) && !shownTexts.has(key(a.text))),
+  ];
 }
 
 /** "4,9/5" style display of the rating. */
